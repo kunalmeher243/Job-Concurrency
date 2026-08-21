@@ -1,0 +1,23 @@
+name: Deploy React JS App
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    concurrency:
+        group: deploy
+        cancel-in-progress: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Install Dependencies
+        run: npm install
+      - name: Build React JS App
+        run: npm run build
+      - name: Deploy App
+        run: echo "Deploying App......"
