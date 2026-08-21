@@ -16,8 +16,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
       - name: Install Dependencies
+        if: ${{ hashFiles('package.json') != '' }}
         run: npm install
       - name: Build React JS App
+        if: ${{ hashFiles('package.json') != '' }}
         run: npm run build
+      - name: Skip build when package.json is missing
+        if: ${{ hashFiles('package.json') == '' }}
+        run: echo "Skipping npm build because package.json is not present in this repository."
       - name: Deploy App
         run: echo "Deploying App......"
